@@ -77,6 +77,24 @@
         feedbackCourse.lectures.push({ title: "Feedback Part 3 · 강의 슬라이드 (43쪽)", file: slidePath });
       }
     }
+    const analysisCourse = courses.find(subject => subject.id === "analysis2");
+    if (analysisCourse) {
+      analysisCourse.aiNotes ||= [];
+      const chapter12Notes = [
+        [1, "12장 §1 · Jordan Region — 정의·외부합·증명 (1–2쪽)"],
+        [2, "12장 §2 · Riemann Integration — 상·하합과 증명 (3–6쪽)"],
+        [3, "12장 §3 · Iterated Integrals — 반례·정사영·삼중적분 (7–9쪽)"],
+        [4, "12장 §4 · Change of Variables — 증명·극좌표·야코비안 역수 (10–13쪽)"],
+      ];
+      for (const [part, title] of chapter12Notes) {
+        const file = `notes/analysis2-chapter12-${part}.md`;
+        files[file] = `f/analysis2-chapter12-${part}.bin`;
+        if (!analysisCourse.aiNotes.some(note => note.file === file || note.title === title)) {
+          analysisCourse.aiNotes.push({ title, file });
+        }
+      }
+      analysisCourse.desc = "11장~12장 · 다변수 미분·Jordan 영역·리만 적분·반복적분·변수변환";
+    }
     window.STUDY_DATA = payload.data;
     const s = document.createElement("script");
     s.src = "js/app.js";
