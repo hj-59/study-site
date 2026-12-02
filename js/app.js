@@ -382,7 +382,10 @@
   /* ----- 문제 풀이 / 예상 문제 ----- */
   function renderProblemTab(body, list, isPrediction) {
     const allTags = [...new Set(list.flatMap((p) => p.points || []))];
-    const state = { sort: "default", tag: "" };
+    const state = { sort: "default", tag: "", q: "", ch: "" };
+    const chOf = (p) => { const m = /(\d+)\.\d+/.exec(p.title || ""); return m ? m[1] : ""; };
+    const chapters = [...new Set(list.map(chOf).filter(Boolean))].sort((x, y) => x - y);
+    const finder = !isPrediction && list.length > 8;
 
     body.innerHTML = `
       <div class="toolbar">
@@ -397,6 +400,8 @@
                 ${allTags.length ? `<select class="filter" id="f-tag" aria-label="출제포인트"><option value="">모든 출제포인트</option>${allTags.map((t) => `<option>${esc(t)}</option>`).join("")}</select>` : ""}`
               : ""
           }
+          ${finder ? `<input class="filter" id="f-q" type="search" placeholder="문제 번호·단어 검색 (예: 7.13)" aria-label="문제 검색" style="min-width:12rem">
+          ${chapters.length > 1 ? `<select class="filter" id="f-ch" aria-label="단원"><option value="">모든 단원</option>${chapters.map((c) => `<option value="${c}">${c}장</option>`).join("")}</select>` : ""}` : ""}
           <button class="btn" id="toggle-all" type="button">모두 펼치기</button>
         </span>
       </div>
@@ -406,6 +411,12 @@
     const draw = () => {
       let arr = list.map((p, i) => ({ p, i }));
       if (state.tag) arr = arr.filter(({ p }) => (p.points || []).includes(state.tag));
+      if (state.ch) arr = arr.filter(({ p }) => chOf(p) === state.ch);
+      if (state.q.trim()) {
+        const q = state.q.trim().toLowerCase();
+        const num = /^\d+\.\d+$/.test(q) ? new RegExp("(^|[^\\d.])" + q.replace(".", "\\.") + "(?!\\d)") : null;
+        arr = arr.filter(({ p }) => (num ? num.test(p.title || "") : ((p.title || "") + " " + (p.question || "")).toLowerCase().includes(q)));
+      }
       if (state.sort === "imp") arr.sort((a, b) => (b.p.importance || 0) - (a.p.importance || 0));
       wrap.innerHTML = arr.length ? arr.map(({ p, i }) => problemCard(p, i, isPrediction, list.length)).join("") : emptyBox("조건에 맞는 문제가 없습니다", "");
       document.getElementById("toggle-all").textContent = "모두 펼치기";
@@ -423,6 +434,8 @@
       btns.forEach((b) => setOpen(b, open));
       e.currentTarget.textContent = open ? "모두 접기" : "모두 펼치기";
     });
+    document.getElementById("f-q")?.addEventListener("input", (e) => { state.q = e.target.value; draw(); });
+    document.getElementById("f-ch")?.addEventListener("change", (e) => { state.ch = e.target.value; draw(); });
     document.getElementById("f-sort")?.addEventListener("change", (e) => { state.sort = e.target.value; draw(); });
     document.getElementById("f-tag")?.addEventListener("change", (e) => { state.tag = e.target.value; draw(); });
   }
