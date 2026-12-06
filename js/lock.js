@@ -93,7 +93,20 @@
           analysisCourse.aiNotes.push({ title, file });
         }
       }
-      analysisCourse.desc = "11장~12장 · 다변수 미분·Jordan 영역·리만 적분·반복적분·변수변환";
+      const chapter13Notes = [
+        [1, "13장 §1 · Curves & Line Integrals — 곡선·선적분 (1–6쪽)"],
+        [2, "13장 §2 · Surfaces & Scalar Surface Integral — 곡면·곡면적분 (7–11쪽)"],
+        [3, "13장 §3 · Oriented Surface Integral — 벡터 곡면적분 (12–15쪽)"],
+        [4, "13장 §4 · Green · Gauss · Stokes — 세 정리와 증명 (16–22쪽)"],
+      ];
+      for (const [part, title] of chapter13Notes) {
+        const file = `notes/analysis2-chapter13-${part}.md`;
+        files[file] = `f/analysis2-chapter13-${part}.bin`;
+        if (!analysisCourse.aiNotes.some(note => note.file === file || note.title === title)) {
+          analysisCourse.aiNotes.push({ title, file });
+        }
+      }
+      analysisCourse.desc = "11장~13장 · 다변수 미분·리만 적분·변수변환·선적분·곡면적분·Green/Gauss/Stokes";
     }
     window.STUDY_DATA = payload.data;
     const s = document.createElement("script");
