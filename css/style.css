@@ -278,6 +278,7 @@ dialog.editor::backdrop { background: rgba(36, 48, 42, .45); }
 .prose .katex-display > .katex { text-align: left; }
 .prose p, .prose li, .prose blockquote, .prose td { overflow-wrap: anywhere; word-break: keep-all; }
 .prose img, .prose svg { max-width: 100%; height: auto; }
+.prose .katex svg { max-width: none; height: inherit; } /* KaTeX √·벡터 화살표가 사라지는 문제 수정 */
 @media (max-width: 760px) {
   .note-layout { grid-template-columns: minmax(0, 1fr); }
   .topbar { gap: 6px 10px; padding: 8px 14px; }
