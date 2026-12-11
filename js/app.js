@@ -24,6 +24,7 @@
     { id: "lectures", label: "교안", key: "lectures", type: "pdf" },
     { id: "notes", label: "필기 교안", key: "profNotes", type: "md", optional: true }, // 자료가 있는 과목에만 표시
     { id: "ai", label: "AI용 교안", key: "aiNotes", type: "md" },
+    { id: "exam", label: "기말 대비 정리", key: "examNotes", type: "md", optional: true }, // 자료가 있는 과목에만 표시
     { id: "solutions", label: "문제 풀이", key: "solutions", type: "problem" },
     { id: "predictions", label: "예상 문제", key: "predictions", type: "problem" },
     { id: "memorize", label: "시험용 암기", key: "memorize", type: "md" },
